@@ -13,11 +13,11 @@ const productSchema = new mongoose.Schema({
         type: Boolean,
         default: false,
     },
-    price: {
+    rating: {
         type: Number,
         default: 4.5,
     },
-    price: {
+    createdAt: {
         type: Date,
         default: Date.now(),
     },
