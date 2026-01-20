@@ -4,6 +4,7 @@ const authenticationMiddleware = async (req, res, next) => {
   const authHeader = req.headers.authorization
 
   if (!authHeader || !authHeader.startsWith('Bearer ')) {
+    res.status(401).json({ msg: 'No token provided' });
     throw new Error('No token provided')
   }
 
@@ -15,6 +16,7 @@ const authenticationMiddleware = async (req, res, next) => {
     req.user = { id, username }
     next()
   } catch (error) {
+    res.status(401).json({ msg: 'Not authorized to access this route' });
     throw new Error('Not authorized to access this route')
   }
 }

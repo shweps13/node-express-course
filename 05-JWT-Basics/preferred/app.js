@@ -7,7 +7,7 @@ const mainRouter = require('./routes/main');
 const notFound = require('./middleware/notFound');
 
 app.use(express.json());
-
+app.use(express.static('./public'));
 
 app.use('/api/v1', mainRouter);
 
